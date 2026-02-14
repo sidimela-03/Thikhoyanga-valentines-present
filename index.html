@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Thikhoyanga ❤️</title>
+
+<style>
+body {
+    margin:0;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(-45deg,#ff4e8a,#ff8fb1,#ff6ec7,#ff3d77);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+    overflow:hidden;
+    text-align:center;
+    color:white;
+}
+
+@keyframes gradientMove {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.screen {
+    position:absolute;
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    transition:1s;
+}
+
+.hidden { display:none; }
+
+/* Envelope */
+.envelope {
+    width:200px;
+    height:130px;
+    background:white;
+    position:relative;
+    cursor:pointer;
+    border-radius:5px;
+    box-shadow:0 0 30px rgba(255,255,255,0.7);
+    transition:0.6s;
+}
+
+.envelope:before {
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    width:0;
+    height:0;
+    border-left:100px solid transparent;
+    border-right:100px solid transparent;
+    border-bottom:65px solid #ff3d77;
+}
+
+.envelope:hover {
+    transform:scale(1.05);
+}
+
+/* Game */
+.emoji-container span {
+    font-size:40px;
+    margin:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.emoji-container span:hover {
+    transform:scale(1.2);
+}
+
+/* Card */
+.card {
+    width:80%;
+    max-width:700px;
+    background:white;
+    color:#ff3d77;
+    padding:30px;
+    border-radius:10px;
+    transform:scaleY(0);
+    transform-origin:top;
+    transition:1s;
+    box-shadow:0 0 40px rgba(255,255,255,0.8);
+    overflow:auto;
+    max-height:80vh;
+}
+
+.card.open {
+    transform:scaleY(1);
+}
+
+/* Sparkles */
+.sparkle {
+    position:absolute;
+    font-size:20px;
+    animation:floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+    0%{transform:translateY(100vh);opacity:1;}
+    100%{transform:translateY(-10vh);opacity:0;}
+}
+
+button {
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#ff3d77;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    box-shadow:0 0 20px rgba(255,255,255,0.6);
+}
+
+button:hover { transform:scale(1.1); }
+</style>
+</head>
+
+<body>
+
+<!-- Hidden YouTube Player -->
+<iframe id="music"
+width="0" height="0"
+src="https://www.youtube.com/embed/2p3zZoraK9g?enablejsapi=1"
+frameborder="0"
+allow="autoplay">
+</iframe>
+
+<!-- Screen 1 -->
+<div class="screen" id="startScreen">
+    <h1>For You, Thikhoyanga ❤️</h1>
+    <p>Click the envelope to open</p>
+    <div class="envelope" onclick="startExperience()"></div>
+</div>
+
+<!-- Screen 2 Game -->
+<div class="screen hidden" id="gameScreen">
+    <h2>Find the 3 hidden hearts ❤️</h2>
+    <div class="emoji-container" id="emojiContainer"></div>
+</div>
+
+<!-- Screen 3 Letter -->
+<div class="screen hidden" id="letterScreen">
+    <div class="card" id="loveCard">
+        <h2>Kha Dinga la mbilu yanga: Thikhoyanga ❤️</h2>
+        <p>
+Chocolates are overrated, so I decided to do this little code for you instead which took me several hours to complete😭.
+I just wanted to say happy, happy Valentine’s Day to you...
+        </p>
+        <p>
+Thank you for all your sacrifices. Thank you for the unwavering support...
+You feel like home. You feel like safety.
+        </p>
+        <p>
+We don’t lose anything by celebrating love.
+I miss you so much and I cannot wait to see you again.
+Happy Valentine’s Day, my love.
+        </p>
+        <p><strong>From your favorite person ❤️</strong></p>
+
+        <button onclick="finalQuestion()">Will you be mine forever? 💍</button>
+    </div>
+</div>
+
+<script>
+let heartsFound = 0;
+
+function startExperience(){
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("gameScreen").classList.remove("hidden");
+    createGame();
+}
+
+function createGame(){
+    const emojis = ["🌹","✨","🌙","💎","🌸","🎀","💖"];
+    const container = document.getElementById("emojiContainer");
+    container.innerHTML = "";
+
+    for(let i=0;i<7;i++){
+        const span = document.createElement("span");
+        const isHeart = (i < 3);
+        span.dataset.heart = isHeart;
+        span.innerHTML = emojis[i];
+        span.onclick = function(){
+            if(this.dataset.heart=="true"){
+                this.innerHTML="❤️";
+                heartsFound++;
+                this.onclick=null;
+                if(heartsFound==3){
+                    unlockLetter();
+                }
+            }
+        };
+        container.appendChild(span);
+    }
+}
+
+function unlockLetter(){
+    document.getElementById("gameScreen").classList.add("hidden");
+    document.getElementById("letterScreen").classList.remove("hidden");
+    setTimeout(()=>{
+        document.getElementById("loveCard").classList.add("open");
+    },300);
+    startSparkles();
+}
+
+function startSparkles(){
+    setInterval(()=>{
+        const sparkle=document.createElement("div");
+        sparkle.className="sparkle";
+        sparkle.innerHTML="✨";
+        sparkle.style.left=Math.random()*100+"vw";
+        document.body.appendChild(sparkle);
+        setTimeout(()=>sparkle.remove(),5000);
+    },300);
+}
+
+function finalQuestion(){
+    alert("There was never another option. It has always been you ❤️");
+}
+</script>
+
+</body>
+</html>
